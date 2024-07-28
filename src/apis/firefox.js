@@ -12,11 +12,16 @@ export class Api {
       },
       managed: {
         get: browser.storage.managed.get
-      }
+      },
+      local: {
+        get: browser.storage.sync.get,
+        set: browser.storage.sync.set,
+      },
     };
 
-    this.webRequest = {
-      onBeforeRequest: browser.webRequest.onBeforeRequest
+    this.declarativeNetRequest = {
+      getDynamicRules: browser.declarativeNetRequest.getDynamicRules,
+      updateDynamicRules: browser.declarativeNetRequest.updateDynamicRules,
     };
 
     this.tabs = {

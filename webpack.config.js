@@ -1,19 +1,16 @@
 const path = require('path');
 const webpack = require('webpack');
 
-module.exports = (env, { edition, distDir, browser, instanceUrl }) => {
+module.exports = (_, { edition, distDir, browser, instanceUrl }) => {
   if (!(edition && browser && instanceUrl)) {
     throw new Error('edition, browser, and instanceUrl arguments are required');
-
-    return { bail: true };
   }
 
   return {
     entry: {
       background: `./src/background/entryPoints/${browser}.js`,
       popup: `./src/popup/entryPoints/${browser}.js`,
-      data_injector: './src/data_injector.js',
-      options: './src/options.js'
+      options: `./src/options/entryPoints/${browser}.js`
     },
     output: {
       filename: '[name].js',
